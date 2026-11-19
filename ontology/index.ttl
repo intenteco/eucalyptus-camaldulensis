@@ -1,0 +1,167 @@
+# =============================================================================
+# Eucalyptus camaldulensis Dehnh. — DCAT Package Index & Organ/Stage Manifest
+# Work-Packet: ECO-WP-01A | Program: IntentEco SE Australia Flora & Fauna
+# =============================================================================
+
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dwc:      <http://rs.tdwg.org/dwc/terms/> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix odrl:     <http://www.w3.org/ns/odrl/2/> .
+@prefix po:       <http://purl.obolibrary.org/obo/PO_> .
+@prefix qualia:   <urn:qualia:taxon:> .
+@prefix q42bio:   <urn:qualia:bio:> .
+@prefix q42state: <urn:qualia:state:> .
+@prefix rel:      <urn:qualia:release:eucalyptus-camaldulensis:> .
+@prefix dist:     <urn:qualia:distribution:eucalyptus-camaldulensis:> .
+@prefix organ:    <urn:qualia:organ:eucalyptus-camaldulensis:> .
+@prefix stage:    <urn:qualia:stage:eucalyptus-camaldulensis:> .
+
+# -----------------------------------------------------------------------------
+# 1. DCAT Dataset & Organism Template
+# -----------------------------------------------------------------------------
+
+qualia:eucalyptus_camaldulensis a dcat:Dataset ;
+    owl:sameAs <did:q42:taxon:eucalyptus_camaldulensis> ;
+    dct:title "Eucalyptus camaldulensis Dehnh. (River Red Gum) Hypermedia Digital Twin"@en ;
+    dct:identifier <urn:qualia:taxon:eucalyptus_camaldulensis> ,
+                   <did:q42:taxon:eucalyptus_camaldulensis> ;
+    dcat:landingPage <https://github.com/intenteco/eucalyptus-camaldulensis> ;
+    odrl:hasPolicy "SocialPermissiveCommons" ;
+    dcat:distribution dist:taxon-q42 ,
+                      dist:index-q42 ,
+                      dist:hmc-container ,
+                      dist:manifold-10d ,
+                      dist:substrate-m64 ,
+                      dist:field-emf ,
+                      dist:source-vibe ,
+                      dist:actuation-vibe ;
+    dct:hasPart organ:root-system-lignotuber ,
+                organ:trunk-bark-cambium ,
+                organ:pipe-model-boughs ,
+                organ:pendulous-falcate-leaves ,
+                organ:rostrate-operculate-buds ,
+                organ:exserted-valve-gumnuts ;
+    q42bio:hasDevelopmentalStage stage:sapling ,
+                                 stage:pole ,
+                                 stage:mature ,
+                                 stage:veteran ;
+    q42state:hasInstanceStateSchema q42state:ecam_instance_state_64 .
+
+rel:eco-wp-01a a dcat:Dataset ;
+    dct:isVersionOf qualia:eucalyptus_camaldulensis ;
+    dct:identifier "ECO-WP-01A" ;
+    rdfs:comment "Ontology and DCAT distribution manifest baseline; 3D CAD .vibe/.10d/.hmc/.m64/.emf artifacts are scheduled for ECO-WP-01B."@en .
+
+# -----------------------------------------------------------------------------
+# 2. Sealed & Planned Distributions
+# -----------------------------------------------------------------------------
+
+dist:taxon-q42 a dcat:Distribution ;
+    dct:title "Sealed NQuin Taxon & Biophysical Ontology (taxon.q42)"@en ;
+    dct:format "application/vnd.qualia.q42" ;
+    dcat:accessURL <file:dist/taxon.q42> ;
+    prov:wasDerivedFrom <file:ontology/taxon.ttl> ;
+    q42bio:productionPacket "ECO-WP-01A" ;
+    q42bio:artifactStatus "compiled_q42" .
+
+dist:index-q42 a dcat:Distribution ;
+    dct:title "Sealed NQuin Package Index & Manifest (index.q42)"@en ;
+    dct:format "application/vnd.qualia.q42" ;
+    dcat:accessURL <file:dist/index.q42> ;
+    prov:wasDerivedFrom <file:ontology/index.ttl> ;
+    q42bio:productionPacket "ECO-WP-01A" ;
+    q42bio:artifactStatus "compiled_q42" .
+
+dist:hmc-container a dcat:Distribution ;
+    dct:title "Hypermedia Container (eucalyptus-camaldulensis.hmc)"@en ;
+    dct:format "application/vnd.qualia.hmc" ;
+    dcat:accessURL <file:dist/eucalyptus-camaldulensis.hmc> ;
+    prov:wasDerivedFrom <file:source/eucalyptus-camaldulensis.vibe> ;
+    q42bio:productionPacket "ECO-WP-01B" ;
+    q42bio:artifactStatus "planned_pending_cad_production" .
+
+dist:manifold-10d a dcat:Distribution ;
+    dct:title "Multi-Part PBR + Topology + BVH 10D Manifold (eucalyptus-camaldulensis.10d)"@en ;
+    dct:format "application/vnd.qualia.10d" ;
+    dcat:accessURL <file:dist/eucalyptus-camaldulensis.10d> ;
+    prov:wasDerivedFrom <file:source/eucalyptus-camaldulensis.vibe> ;
+    q42bio:productionPacket "ECO-WP-01B" ;
+    q42bio:artifactStatus "planned_pending_cad_production" .
+
+dist:substrate-m64 a dcat:Distribution ;
+    dct:title "64-Byte Aligned Matter/Tissue Descriptor Grid (eucalyptus-camaldulensis-substrate.m64)"@en ;
+    dct:format "application/vnd.qualia.m64" ;
+    dcat:accessURL <file:dist/eucalyptus-camaldulensis-substrate.m64> ;
+    prov:wasDerivedFrom <file:source/eucalyptus-camaldulensis.vibe> ;
+    q42bio:productionPacket "ECO-WP-01B" ;
+    q42bio:artifactStatus "planned_pending_cad_production" .
+
+dist:field-emf a dcat:Distribution ;
+    dct:title "Spectral/Dielectric Q42EMF64 Volume (eucalyptus-camaldulensis-field.emf)"@en ;
+    dct:format "application/vnd.qualia.emf" ;
+    dcat:accessURL <file:dist/eucalyptus-camaldulensis-field.emf> ;
+    prov:wasDerivedFrom <file:source/eucalyptus-camaldulensis.vibe> ;
+    q42bio:productionPacket "ECO-WP-01B" ;
+    q42bio:artifactStatus "planned_pending_cad_production" .
+
+dist:source-vibe a dcat:Distribution ;
+    dct:title "Master Multi-Regime VibeScript CAD Source (eucalyptus-camaldulensis.vibe)"@en ;
+    dct:format "text/x-vibescript" ;
+    dcat:accessURL <file:source/eucalyptus-camaldulensis.vibe> ;
+    q42bio:productionPacket "ECO-WP-01B" ;
+    q42bio:artifactStatus "planned_pending_cad_production" .
+
+dist:actuation-vibe a dcat:Distribution ;
+    dct:title "VibeScript Runtime Actuation Hooks (actuation.vibe)"@en ;
+    dct:format "text/x-vibescript" ;
+    dcat:accessURL <file:source/actuation.vibe> ;
+    q42bio:productionPacket "ECO-WP-01B" ;
+    q42bio:artifactStatus "planned_pending_cad_production" .
+
+# -----------------------------------------------------------------------------
+# 3. Organ Inventory & InstanceState64 Phenotype Summary (Offline Query Closure)
+# -----------------------------------------------------------------------------
+
+organ:root-system-lignotuber a po:0025025 ;
+    dct:identifier <did:q42:taxon:eucalyptus_camaldulensis#organ-root-system-lignotuber> ;
+    rdfs:label "Root system, lignotuber & fluted river-bank root buttresses"@en .
+
+organ:trunk-bark-cambium a po:0025004 ;
+    dct:identifier <did:q42:taxon:eucalyptus_camaldulensis#organ-trunk-bark-cambium> ;
+    rdfs:label "Trunk, heartwood, sapwood, vascular cambium & mottled decorticating bark"@en .
+
+organ:pipe-model-boughs a po:0009006 ;
+    dct:identifier <did:q42:taxon:eucalyptus_camaldulensis#organ-pipe-model-boughs> ;
+    rdfs:label "Primary, secondary & tertiary pipe-model spreading boughs"@en .
+
+organ:pendulous-falcate-leaves a po:0025034 ;
+    dct:identifier <did:q42:taxon:eucalyptus_camaldulensis#organ-pendulous-falcate-leaves> ;
+    rdfs:label "Pendulous isobilateral falcate-lanceolate leaves"@en .
+
+organ:rostrate-operculate-buds a po:0009046 ;
+    dct:identifier <did:q42:taxon:eucalyptus_camaldulensis#organ-rostrate-operculate-buds> ;
+    rdfs:label "Rostrate operculate flower buds in 7-11 flowered axillary umbels"@en .
+
+organ:exserted-valve-gumnuts a po:0009001 ;
+    dct:identifier <did:q42:taxon:eucalyptus_camaldulensis#organ-exserted-valve-gumnuts> ;
+    rdfs:label "Hemispherical gumnut capsules with strongly exserted valves"@en .
+
+q42state:ecam_instance_state_64 a q42state:InstanceState64Schema ;
+    q42state:structSizeBytes "64"^^xsd:integer ;
+    q42state:ontogeneticAgeNormMin "0.0"^^xsd:decimal ;
+    q42state:ontogeneticAgeNormMax "1.0"^^xsd:decimal ;
+    q42state:heightScaleMin "0.65"^^xsd:decimal ;
+    q42state:heightScaleMax "1.35"^^xsd:decimal ;
+    q42state:siteVigorMin "0.20"^^xsd:decimal ;
+    q42state:siteVigorMax "1.00"^^xsd:decimal ;
+    q42state:environmentalStressAxes "vec4<f32>: [wind_prevailing_bias, drought_leaf_drop, fire_char_height, epicormic_sprout_factor]" .
+
+stage:sapling q42state:ageNormMin "0.00"^^xsd:decimal ; q42state:ageNormMax "0.15"^^xsd:decimal .
+stage:pole    q42state:ageNormMin "0.15"^^xsd:decimal ; q42state:ageNormMax "0.45"^^xsd:decimal .
+stage:mature  q42state:ageNormMin "0.45"^^xsd:decimal ; q42state:ageNormMax "0.80"^^xsd:decimal .
+stage:veteran q42state:ageNormMin "0.80"^^xsd:decimal ; q42state:ageNormMax "1.00"^^xsd:decimal .

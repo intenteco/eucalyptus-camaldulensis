@@ -1,0 +1,43 @@
+{
+  "schema": "synth.jobs/v1",
+  "items": [
+    {
+      "id": "ecam-taxon-ttl",
+      "kind": "compile",
+      "title": "Eucalyptus camaldulensis taxon Turtle to Q42",
+      "source_path": "eco-intent/eucalyptus-camaldulensis/ontology/taxon.ttl",
+      "out_q42": "intenteco-ecam-01a-taxon.q42",
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794967800,
+      "updated_at": 1794968112,
+      "next_run_at": 0,
+      "last_run_at": 1794968112,
+      "last_status": "ok",
+      "last_sha256": "d614fd34555426c17c5f56f5238f0a8bcd575999b2d02a4dbc1c7c1781f5681c",
+      "last_q42": "C:\\github\\eco-intent\\eucalyptus-camaldulensis\\dist\\taxon.q42",
+      "quin_count": 345,
+      "lex_terms": 402,
+      "run_count": 1
+    },
+    {
+      "id": "ecam-index-ttl",
+      "kind": "compile",
+      "title": "Eucalyptus camaldulensis index Turtle to Q42",
+      "source_path": "eco-intent/eucalyptus-camaldulensis/ontology/index.ttl",
+      "out_q42": "intenteco-ecam-01a-index.q42",
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794967800,
+      "updated_at": 1794968114,
+      "next_run_at": 0,
+      "last_run_at": 1794968114,
+      "last_status": "ok",
+      "last_sha256": "4e6e56371e2b5c74147899097523053fbd65891fb75ef98554e5205d32a139d4",
+      "last_q42": "C:\\github\\eco-intent\\eucalyptus-camaldulensis\\dist\\index.q42",
+      "quin_count": 119,
+      "lex_terms": 115,
+      "run_count": 1
+    }
+  ]
+}

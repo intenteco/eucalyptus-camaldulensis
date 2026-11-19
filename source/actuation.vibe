@@ -1,0 +1,198 @@
+import "vibe:0.3/nquin" as nquin;
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+// Eucalyptus camaldulensis Dehnh. (River Red Gum) — Runtime Actuation, Root-Mycelium Coupling & Phenotype Curves
+// Work-Packet: ECO-WP-01B (r10) | Schema: InstanceState64 (64-byte per-instance parameterization)
+
+let actuation_parity = nquin.wire.compute_wire_parity([69, 67, 65, 77, 82]);
+
+pure fn clamp01(x: f64) -> f64 {
+    if x < 0.0 { return 0.0; }
+    if x > 1.0 { return 1.0; }
+    return x;
+}
+
+pure fn lerp(a: f64, b: f64, t: f64) -> f64 {
+    return a + (b - a) * clamp01(t);
+}
+
+// InstanceState64 ontogenetic regime classifier:
+//   0.00 - 0.15: sapling (juvenile foliage, establishing lignotuber & taproot)
+//   0.15 - 0.45: pole    (ascending scaffold limbs, sinker roots anchoring water table)
+//   0.45 - 0.80: mature  (5-order canopy graph, 4-order root graph + CMN mycelium)
+//   0.80 - 1.00: veteran (hollow-bearing patriarch, staghorn limbs, deep phreatophytic root mat)
+pure fn ontogeny_regime(age_norm: f64) -> string {
+    let a = clamp01(age_norm);
+    if a < 0.15 { return "sapling"; }
+    if a < 0.45 { return "pole"; }
+    if a < 0.80 { return "mature"; }
+    return "veteran";
+}
+
+pure fn ontogeny_curves(age_norm: f64, height_scale: f64, site_vigor: f64) {
+    let a = clamp01(age_norm);
+    let vigor = 0.20 + 0.80 * clamp01(site_vigor);
+    let h_mult = 0.65 + 0.70 * clamp01((height_scale - 0.65) / 0.70);
+
+    let rel_height = if a < 0.15 {
+        lerp(0.05, 0.25, a / 0.15)
+    } else if a < 0.45 {
+        lerp(0.25, 0.65, (a - 0.15) / 0.30)
+    } else if a < 0.80 {
+        lerp(0.65, 1.00, (a - 0.45) / 0.35)
+    } else {
+        lerp(1.00, 0.94, (a - 0.80) / 0.20)
+    };
+
+    let crown_spread = if a < 0.15 {
+        0.18
+    } else if a < 0.45 {
+        lerp(0.18, 0.55, (a - 0.15) / 0.30)
+    } else {
+        lerp(0.55, 1.12, (a - 0.45) / 0.55)
+    };
+
+    let root_spread = lerp(0.22, 1.05, math.pow(a, 0.85)) * (0.85 + 0.15 * vigor);
+    let root_depth_m = lerp(1.2, 6.0, math.pow(a, 0.75)) * (0.80 + 0.20 * vigor);
+
+    return {
+        regime: ontogeny_regime(a),
+        height_m: 30.0 * rel_height * h_mult * (0.75 + 0.25 * vigor),
+        dbh_m: 1.6 * (0.12 + 0.88 * math.pow(a, 1.15)) * (0.80 + 0.20 * vigor),
+        crown_radius_m: 11.0 * crown_spread * h_mult,
+        root_lateral_radius_m: 9.4 * root_spread,
+        taproot_depth_m: root_depth_m,
+        hollow_bearing: a >= 0.80,
+        hollow_factor: if a >= 0.80 { clamp01((a - 0.80) / 0.20) } else { 0.0 },
+        juvenile_foliage_weight: if a < 0.15 { 1.0 } else if a < 0.30 { 1.0 - (a - 0.15) / 0.15 } else { 0.0 },
+        reproductive_weight: if a < 0.35 { 0.0 } else { clamp01((a - 0.35) / 0.25) }
+    };
+}
+
+// Root-Base Mechanical Overturning Resistance & Hierarchical Wind Harmonic Solver
+// Deep sinker roots (14) + wide primary laterals (7) + taproot generate overturning resistance
+// moment M_root (MN*m) that modulates trunk & bough XPBD harmonic sway damping.
+pure fn wind_and_root_mechanics(t_s: f64, wind_speed_ms: f64, wind_bias: f64, soil_saturation_01: f64) {
+    let two_pi = 6.283185307179586;
+    let w = clamp01(wind_speed_ms / 18.0);
+    let sat = clamp01(soil_saturation_01);
+    // Saturated alluvial riverbank clay lowers shear modulus slightly, compensated by 14 deep sinker roots
+    let root_plate_radius_m = 9.4;
+    let sinker_anchorage_factor = 1.0 - 0.18 * sat;
+    let m_root_mnm = 4.85 * (root_plate_radius_m / 9.4) * sinker_anchorage_factor;
+    let root_damping_ratio = lerp(0.24, 0.16, sat);
+
+    let bough_freq_hz = 0.22;
+    let sprig_freq_hz = 3.80;
+    let bough_sway = (w / sinker_anchorage_factor) * (0.38 * math.sin(two_pi * bough_freq_hz * t_s) + 0.11 * math.sin(two_pi * 0.66 * t_s + 0.4));
+    let sprig_flutter = w * (0.14 * math.sin(two_pi * sprig_freq_hz * t_s + 1.2) + 0.05 * math.cos(two_pi * 5.7 * t_s));
+    return {
+        bough_freq_hz: bough_freq_hz,
+        sprig_freq_hz: sprig_freq_hz,
+        m_root_overturning_mnm: m_root_mnm,
+        xpbd_sway_damping: root_damping_ratio,
+        bough_bend_rad: 0.16 * clamp01(wind_bias) + bough_sway * 0.22,
+        sprig_flutter_rad: sprig_flutter * 0.48,
+        wind_hiss_hz: 1150.0 * (0.65 + 0.70 * w)
+    };
+}
+
+// Rhizosphere Hydraulic Redistribution, Drought/Flood/Fire & Common Mycorrhizal Network (CMN) EMF-Chem Signaling
+pure fn evaluate_rhizosphere_stress_state(
+    flood_duration_days: f64,
+    xylem_water_potential_mpa: f64,
+    fire_char_height_01: f64,
+    epicormic_sprout_factor: f64,
+    cmn_neighbor_stress_01: f64
+) {
+    let raw_drought = if xylem_water_potential_mpa < -2.4 {
+        clamp01((-xylem_water_potential_mpa - 2.4) / 2.2)
+    } else {
+        0.0
+    };
+    // Hydraulic redistribution: deep taproot & sinker roots lift groundwater to shallow mycelium
+    let hydraulic_lift_flux = clamp01(0.85 * (1.0 - 0.45 * raw_drought));
+    let drought_leaf_drop = clamp01(raw_drought * (1.0 - 0.25 * hydraulic_lift_flux));
+    let stomatal_closure = clamp01(0.75 * raw_drought + 0.25 * clamp01(cmn_neighbor_stress_01));
+
+    let flood_vigor = if flood_duration_days > 0.0 && flood_duration_days <= 180.0 {
+        1.0
+    } else if flood_duration_days > 180.0 {
+        clamp01(1.0 - (flood_duration_days - 180.0) / 240.0)
+    } else {
+        0.82
+    };
+
+    let char_01 = clamp01(fire_char_height_01);
+    // Subterranean lignotuber + ectomycorrhizal carbon/nutrient bank survives surface thermal pulse
+    let lignotuber_carbon_reserve = clamp01(0.92 - 0.10 * char_01);
+    let epicormic_active = clamp01(0.65 * char_01 + 0.30 * drought_leaf_drop + 0.50 * clamp01(epicormic_sprout_factor) * lignotuber_carbon_reserve);
+
+    // Mycelial bio-electric action-potential frequency (0.1..50 Hz) & allelochemical exudate flux
+    let stress_peak = if char_01 > raw_drought { char_01 } else { raw_drought };
+    let cmn_emf_freq_hz = lerp(1.8, 44.0, clamp01(0.65 * stress_peak + 0.35 * clamp01(cmn_neighbor_stress_01)));
+    let exudate_phenolic_flux = lerp(0.18, 0.94, clamp01(0.55 * stress_peak + 0.45 * clamp01(cmn_neighbor_stress_01)));
+    let p_n_transfer_rate = lerp(0.25, 0.95, hydraulic_lift_flux * flood_vigor);
+
+    let mode = if char_01 > 0.25 {
+        "post_fire_lignotuber_epicormic_resprout"
+    } else if drought_leaf_drop > 0.45 {
+        "drought_hydraulic_lift_and_canopy_shedding"
+    } else if flood_duration_days > 14.0 {
+        "floodplain_anoxic_sinker_flush"
+    } else {
+        "riparian_mycorrhizal_homeostasis"
+    };
+
+    return {
+        regime: mode,
+        drought_leaf_drop: drought_leaf_drop,
+        stomatal_closure_01: stomatal_closure,
+        hydraulic_redistribution_flux: hydraulic_lift_flux,
+        flood_site_vigor: flood_vigor,
+        fire_char_height: char_01,
+        lignotuber_carbon_reserve: lignotuber_carbon_reserve,
+        epicormic_sprout_intensity: epicormic_active,
+        pulse: {
+            channel: "rhizosphere_mycelial_emf_chem_signal",
+            event: mode,
+            action_potential_hz: cmn_emf_freq_hz,
+            allelochemical_exudate_flux: exudate_phenolic_flux,
+            nutrient_transfer_p_n: p_n_transfer_rate,
+            epicormic_trigger: epicormic_active > 0.30,
+            xylem_cavitation_risk: xylem_water_potential_mpa <= -4.2
+        },
+        aura: {
+            canopy_transmittance: lerp(0.50, 0.84, drought_leaf_drop),
+            trunk_char_band_m: 3.5 * char_01,
+            epicormic_collar_glow: epicormic_active,
+            rhizosphere_emf_coherence: hydraulic_lift_flux,
+            eucalyptol_volatile_flux: flood_vigor * (1.0 - 0.45 * drought_leaf_drop)
+        }
+    };
+}
+
+let mature_profile = ontogeny_curves(0.65, 1.0, 0.88);
+let wind_sample = wind_and_root_mechanics(2.5, 8.5, 0.35, 0.42);
+let stress_sample = evaluate_rhizosphere_stress_state(28.0, -1.6, 0.08, 0.22, 0.15);
+
+let xpbd_tick = capability.invoke("hypermedia.kinetics.step_island_xpbd", {
+    bodies: [
+        { id: "taproot_deep_anchor", position: [0.0, -5.2, 0.0], velocity: [0.0, 0.0, 0.0], radius: 0.45, inv_mass: 0.0 },
+        { id: "lignotuber_root_plate", position: [0.0, -0.15, 0.0], velocity: [0.0, 0.0, 0.0], radius: 2.2, inv_mass: 0.0 },
+        { id: "primary_bough_sway", position: [7.8, 12.2, 3.6], velocity: [wind_sample.bough_bend_rad, 0.0, 0.08], radius: 1.8, inv_mass: 0.65 },
+        { id: "pendulous_sprig_flutter", position: [9.4, 13.8, 4.3], velocity: [wind_sample.sprig_flutter_rad, -0.04, 0.14], radius: 0.45, inv_mass: 1.20 }
+    ],
+    area_override: {
+        bounds_min: [-15.0, -6.0, -15.0],
+        bounds_max: [15.0, 24.0, 15.0],
+        gravity: [0.0, -9.81, 0.0],
+        linear_damping: wind_sample.xpbd_sway_damping,
+        wind: [5.5, 0.2, 1.8]
+    },
+    dt: 0.015625,
+    steps: 4,
+    substeps: 4,
+    ground_y: -5.5
+});

@@ -1,0 +1,7 @@
+.synth/secrets.json
+.synth/inbox/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+__pycache__/

@@ -1,0 +1,152 @@
+{
+  "schema": "intenteco.lod-manifest/v1",
+  "slug": "eucalyptus-camaldulensis",
+  "did": "did:q42:taxon:eucalyptus_camaldulensis",
+  "kingdom": "flora",
+  "source_10d": {
+    "file": "eucalyptus-camaldulensis.10d",
+    "bytes": 5304808,
+    "sha256": "cc3a64a0353469776de571c27994425226ed92f7507b1b5c1de3bfd473777340",
+    "vertices": 142200,
+    "triangles": 266628,
+    "bounds_min": [
+      -11.438711166381836,
+      -5.423186302185059,
+      -13.223689079284668
+    ],
+    "bounds_max": [
+      11.620329856872559,
+      20.711299896240234,
+      12.636215209960938
+    ]
+  },
+  "synth_hmc": "C:\\github\\synth\\production\\intenteco-lod-eucalyptus-camaldulensis-comb-1795074726-d3492c.hmc",
+  "synth_export_dir": "C:\\github\\synth\\production\\intenteco-lod-eucalyptus-camaldulensis-comb-1795074726-d3492c",
+  "lods": {
+    "lod0": {
+      "bytes": 943564,
+      "sha256": "bc87c0d730f28981672646bee589f1f78f533580d2784b160b9b6df5fd2ed65b",
+      "vertices": 39521,
+      "triangles": 65000,
+      "bounds_min": [
+        -11.442601203918457,
+        -5.4055399894714355,
+        -13.212915420532227
+      ],
+      "bounds_max": [
+        11.619769096374512,
+        20.69574737548828,
+        12.639382362365723
+      ],
+      "sections": [
+        "QuantizedMesh",
+        "FieldSidecar",
+        "SurfaceReading"
+      ],
+      "file": "eucalyptus-camaldulensis-lod0.10d",
+      "distance_band_m": "0-25m",
+      "local_url": "/intenteco/eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-lod0.10d",
+      "remote_url": "https://raw.githubusercontent.com/intenteco/eucalyptus-camaldulensis/main/dist/lods/eucalyptus-camaldulensis-lod0.10d"
+    },
+    "lod1": {
+      "bytes": 307192,
+      "sha256": "470b04eba74321f4981fbe06eb264818da74fd222acf88d4957469c0042f8409",
+      "vertices": 14296,
+      "triangles": 17798,
+      "bounds_min": [
+        -11.503885269165039,
+        -5.405365943908691,
+        -13.28002643585205
+      ],
+      "bounds_max": [
+        11.6170072555542,
+        20.69574737548828,
+        12.68998908996582
+      ],
+      "sections": [
+        "QuantizedMesh",
+        "FieldSidecar",
+        "SurfaceReading"
+      ],
+      "file": "eucalyptus-camaldulensis-lod1.10d",
+      "distance_band_m": "25-90m",
+      "local_url": "/intenteco/eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-lod1.10d",
+      "remote_url": "https://raw.githubusercontent.com/intenteco/eucalyptus-camaldulensis/main/dist/lods/eucalyptus-camaldulensis-lod1.10d"
+    },
+    "lod2": {
+      "bytes": 68212,
+      "sha256": "b88bb80ee73f1960b6c1be5a21d75c777a7f074ee205204b5a711997e2876ffc",
+      "vertices": 3183,
+      "triangles": 3898,
+      "bounds_min": [
+        -11.29268741607666,
+        -2.1654980182647705,
+        -13.333840370178223
+      ],
+      "bounds_max": [
+        11.622310638427734,
+        20.69574737548828,
+        12.748291969299316
+      ],
+      "sections": [
+        "QuantizedMesh",
+        "FieldSidecar",
+        "SurfaceReading"
+      ],
+      "file": "eucalyptus-camaldulensis-lod2.10d",
+      "distance_band_m": ">90m",
+      "local_url": "/intenteco/eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-lod2.10d",
+      "remote_url": "https://raw.githubusercontent.com/intenteco/eucalyptus-camaldulensis/main/dist/lods/eucalyptus-camaldulensis-lod2.10d"
+    },
+    "aboveground_lod1": {
+      "bytes": 374760,
+      "sha256": "99079f19d9a224ccf1be0d820912f83a860696d7e314bac33e0b9b0c25a19593",
+      "vertices": 17560,
+      "triangles": 21443,
+      "bounds_min": [
+        -11.489089012145996,
+        -0.30000001192092896,
+        -13.268610954284668
+      ],
+      "bounds_max": [
+        11.615188598632812,
+        20.69574737548828,
+        12.677621841430664
+      ],
+      "sections": [
+        "QuantizedMesh",
+        "FieldSidecar",
+        "SurfaceReading"
+      ],
+      "file": "eucalyptus-camaldulensis-aboveground-lod1.10d",
+      "distance_band_m": "25-90m (y >= -0.30m)",
+      "local_url": "/intenteco/eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-aboveground-lod1.10d",
+      "remote_url": "https://raw.githubusercontent.com/intenteco/eucalyptus-camaldulensis/main/dist/lods/eucalyptus-camaldulensis-aboveground-lod1.10d"
+    },
+    "rhizosphere": {
+      "bytes": 91252,
+      "sha256": "dc1b3efbf8ba44a07b54e6f3702049e13a41af1527e26836c71dd3e311720967",
+      "vertices": 3951,
+      "triangles": 5945,
+      "bounds_min": [
+        -7.798208236694336,
+        -5.405540466308594,
+        -7.923069477081299
+      ],
+      "bounds_max": [
+        9.22839641571045,
+        0.15000009536743164,
+        9.28707504272461
+      ],
+      "sections": [
+        "QuantizedMesh",
+        "FieldSidecar",
+        "SurfaceReading"
+      ],
+      "file": "eucalyptus-camaldulensis-rhizosphere.10d",
+      "distance_band_m": "xray-subterranean (y <= 0.15m)",
+      "local_url": "/intenteco/eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-rhizosphere.10d",
+      "remote_url": "https://raw.githubusercontent.com/intenteco/eucalyptus-camaldulensis/main/dist/lods/eucalyptus-camaldulensis-rhizosphere.10d"
+    }
+  }
+}

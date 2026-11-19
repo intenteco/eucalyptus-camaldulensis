@@ -1,0 +1,135 @@
+{
+  "schema": "synth.semantic-bookmarks/v1",
+  "items": [
+    {
+      "id": "apni-eucalyptus-camaldulensis",
+      "url": "https://id.biodiversity.org.au/name/apni/101425",
+      "kind": "rdf",
+      "title": "APNI Eucalyptus camaldulensis Dehnh. (Work-Packet Pinned Name URI)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "apni-apc-node-eucalyptus-camaldulensis",
+      "url": "https://id.biodiversity.org.au/node/apni/2921040",
+      "kind": "rdf",
+      "title": "APC Taxon Concept Node — Eucalyptus camaldulensis Dehnh.",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "ala-bie-eucalyptus-camaldulensis",
+      "url": "https://bie.ala.org.au/species/https%3A/id.biodiversity.org.au/name/apni/101425",
+      "kind": "page",
+      "title": "ALA BIE Species Page — Eucalyptus camaldulensis (River Red Gum)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "ala-api",
+      "url": "https://api.ala.org.au",
+      "kind": "rest",
+      "title": "Atlas of Living Australia (ALA) BIE & Biocache APIs",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "gbif-eucalyptus-camaldulensis",
+      "url": "https://www.gbif.org/species/3176787",
+      "kind": "page",
+      "title": "GBIF Species Reference (3176787, work-packet pinned; flagged for backbone reconciliation)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "austraits",
+      "url": "https://austraits.org",
+      "kind": "page",
+      "title": "AusTraits — Plant Trait Database for Australian Flora (CC-BY 4.0)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "euclid-eucalyptus-camaldulensis",
+      "url": "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_camaldulensis_subsp._camaldulensis.htm",
+      "kind": "page",
+      "title": "EUCLID — Eucalyptus camaldulensis subsp. camaldulensis",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "vicflora-eucalyptus-camaldulensis",
+      "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/2e90c675-58e1-4c17-9104-dff7ff101a1c",
+      "kind": "page",
+      "title": "VicFlora — Eucalyptus camaldulensis (Royal Botanic Gardens Victoria)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "plantnet-nsw-eucalyptus-camaldulensis",
+      "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~camaldulensis",
+      "kind": "page",
+      "title": "PlantNET NSW Flora Online — Eucalyptus camaldulensis Dehnh.",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "nsw-bionet",
+      "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/biodiversity/nsw-bionet",
+      "kind": "page",
+      "title": "NSW BioNet Atlas & Flora Survey Repository",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "tern-ontology",
+      "url": "https://w3id.org/tern",
+      "kind": "rdf",
+      "title": "TERN Ontology (Terrestrial Ecosystem Research Network)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "tern-graphdb",
+      "url": "https://graphdb.tern.org.au",
+      "kind": "sparql",
+      "title": "TERN GraphDB SPARQL Endpoint",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    },
+    {
+      "id": "local-contexts-tk-bc",
+      "url": "https://localcontexts.org/ontology/tk-bc.ttl#",
+      "kind": "rdf",
+      "title": "Local Contexts Traditional Knowledge (TK) & Biocultural (BC) Ontology",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794967800,
+      "updated_at": 1794967800
+    }
+  ]
+}
