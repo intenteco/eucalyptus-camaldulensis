@@ -1,0 +1,44 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Eucalyptus camaldulensis Denham" ;
+    dwc:vernacularName "River Red Gum" ;
+    dwc:family "Myrtaceae" ;
+    dwc:order "Myrtales" ;
+    dwc:taxonConceptID <https://id.biodiversity.org.au/node/apni/2921040> ;
+    ecopunk:gbifUsageKey "11869920"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "68125"^^xsd:integer ;
+    ecopunk:domesticationStatus "wild_indigenous" ;
+    ecopunk:fireResponse "epicormic_resprouter_hollow_bearer" ;
+    ecopunk:maxHeightM "24.0"^^xsd:double ;
+    ecopunk:canopyWidthM "20.0"^^xsd:double ;
+    ecopunk:rootDepthM "5.4"^^xsd:double ;
+    ecopunk:leafMassPerAreaGm2 "188.0"^^xsd:double ;
+    ecopunk:leafDryMatterContentMgG "455.0"^^xsd:double ;
+    ecopunk:leafNitrogenMgG "14.6"^^xsd:double ;
+    ecopunk:seedDryMassMg "0.45"^^xsd:double ;
+    prov:wasDerivedFrom <https://doi.org/10.1038/s41597-021-01006-6> , <https://id.biodiversity.org.au/node/apni/2921040> .
+
+<https://ecopunk.org/entity/taxa/corvus-coronoides> ecopunk:canPerchOnTaxon <https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis> .
+<https://ecopunk.org/entity/taxa/dacelo-novaeguineae> ecopunk:canPerchOnTaxon <https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis> .
+<https://ecopunk.org/entity/taxa/phascolarctos-cinereus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis> .
+
+{
+    ?bird ecopunk:canPerchOnTaxon <https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis> ;
+          ecopunk:landsOnBough ?tree .
+    ?tree ecopunk:taxon <https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis> .
+} => {
+    ?tree ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis#morph_bough_perch_deflection> ;
+          ecopunk:emitsTopic <https://ecopunk.org/topic/bough_perch_impulse> .
+} .
+
+{
+    ?tree ecopunk:taxon <https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis> ;
+          ecopunk:plantedOnSlopedTerrain ?cell .
+} => {
+    ?tree ecopunk:enforcesSubterraneanRootBoundaryIK <https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis#joint_taproot_tip> .
+} .

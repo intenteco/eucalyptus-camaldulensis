@@ -1,0 +1,75 @@
+---
+"@context":
+  "@vocab": "https://qualiadb.org/schema/q42#"
+  ecopunk: "https://ecopunk.org/ontology/biosphere#"
+  dwc: "http://rs.tdwg.org/dwc/terms/"
+  po: "http://purl.obolibrary.org/obo/PO_"
+  dct: "http://purl.org/dc/terms/"
+"@id": "https://ecopunk.org/entity/taxa/eucalyptus-camaldulensis"
+"@type":
+  - "HypermediaAssetManifest"
+  - "SpeciesEmbodiment"
+  - "ecopunk:TaxonEmbodiment"
+schema_version: "yaml-ld-q42/v2"
+name: "eucalyptus-camaldulensis"
+slug: "eucalyptus-camaldulensis"
+title: "Eucalyptus camaldulensis Denham (River Red Gum)"
+did: "did:q42:taxon:eucalyptus_camaldulensis"
+domain: "biosphere"
+domestication_status: "wild_indigenous"
+epistemic_zone: "empirical"
+embodiment_mode: "holographic_10d_v2"
+fiction: false
+quality_profile: "production16"
+export_ai_tools: true
+dct:creator: "Timothy Charles Holborn"
+dct:license: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+biodiversity_identifiers:
+  scientific_name: "Eucalyptus camaldulensis Denham"
+  family: "Myrtaceae"
+  order: "Myrtales"
+  apc_concept_iri: "https://id.biodiversity.org.au/node/apni/2921040"
+  gbif_usage_key: 11869920
+  ala_occurrence_count: 68125
+  austraits_doi: "https://doi.org/10.1038/s41597-021-01006-6"
+dimensions_si:
+  height_m: 24.0
+  canopy_width_m: 20.0
+  root_depth_m: 5.4
+  frame_mass_kg: 6800.0
+  leaf_mass_per_area_g_m2: 188.0
+  seed_dry_mass_mg: 0.45
+twin_family_manifest:
+  sex_morphs: ["Hermaphroditic", "Monoecious", "DioeciousMale", "DioeciousFemale"]
+  lifecycle_stages:
+    - stage: "SeedOrSpore"
+      age_days: 30.0
+      scale: 0.05
+    - stage: "Juvenile"
+      age_days: 730.0
+      scale: 0.36
+    - stage: "Adult"
+      age_days: 3650.0
+      scale: 1.00
+    - stage: "Senescent"
+      age_days: 18250.0
+      scale: 1.12
+    - stage: "Deceased"
+      age_days: 29200.0
+      scale: 0.78
+  procedural_seed_cohorts: [101, 202, 303, 404, 505]
+representation_profiles:
+  - id: "film"
+    resource: "dist/eucalyptus-camaldulensis-pbr.10d"
+  - id: "open_world_game"
+    resource: "dist/lods/lod0.10d"
+  - id: "cartoon"
+    resource: "dist/lods/lod1.10d"
+multiscale_strata:
+  L0_Continuum: "slga_rhizosphere_water_table_and_bedrock_horizon_m64"
+  L1_RigidArticulated: "skl2_subterranean_root_horizon_and_pipe_model_canopy_rig"
+  L2_SoftBodyFluid: "xpbd_terminal_foliar_spray_wind_and_perch_impulse"
+  L3_MolecularChemical: "terpenoids_lignin_cellulose_lma_188"
+  L4_CellularBiological: "cambium_xylem_phloem_and_mycorrhizal_hartig_net"
+  L5_EcologicalGeomorphic: "epicormic_resprouter_hollow_bearer"
+  L6_QuantumPhysics: "prospect_psii_exciton_coherence_par_nir_canopy_transfer"

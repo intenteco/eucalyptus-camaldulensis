@@ -1,13 +1,10 @@
 {
   "schema": "synth.project/v1",
   "name": "eucalyptus-camaldulensis",
-  "brief": "Eucalyptus camaldulensis Dehnh. (River Red Gum) — South-Eastern Australian Flora Hypermedia (.hmc) Digital Twin (ECO-WP-01A / ECO-WP-01B)",
-  "sources": [
-    "ontology/taxon.ttl",
-    "ontology/index.ttl",
-    "source/eucalyptus-camaldulensis.vibe",
-    "source/actuation.vibe"
-  ],
-  "working": "ontology",
-  "delivered": "dist"
+  "domain": "biosphere",
+  "fiction": false,
+  "quality_profile": "production16",
+  "entry_source": "source/eucalyptus-camaldulensis.vibe",
+  "actuation_source": "source/actuation.vibe",
+  "manifest": "manifest.q42.yaml"
 }
